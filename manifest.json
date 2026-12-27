@@ -1,0 +1,2 @@
+{"name": "Outil marché", "short_name": "Marché", "lang": "fr", "start_url": "./", "display": "standalone", "background_color": "#191919", "theme_color": "#191919",
+ "icons": [{"src": "icone.png", "sizes": "512x512", "type": "image/png"}]}

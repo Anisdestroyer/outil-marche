@@ -1,0 +1,7 @@
+date,question,h,seuil,p_habituel,p_appris
+2026-12-24,Hausse sur 1 jour,1,,0.5368,0.5136
+2026-12-24,Hausse sur 1 mois,21,,0.6382,0.6291
+2026-12-24,Hausse sur 3 mois,63,,0.7006,0.6401
+2026-12-24,Hausse sur 1 an,252,,0.8101,0.8069
+2026-12-24,Chute de 10 % dans les 3 mois,63,0.1,0.1379,0.1638
+2026-12-24,Chute de 10 % dans l'année,252,0.1,0.3115,0.3292

@@ -1,0 +1,614 @@
+{
+ "date": "2026-12-24",
+ "essais": 350,
+ "questions": [
+  {
+   "nom": "Hausse sur 1 mois",
+   "h": 21,
+   "seuil": null,
+   "tours": [
+    {
+     "tour": "1. Modèle de départ",
+     "gain": -0.09572923346785037,
+     "bas": -0.21646129968030323,
+     "haut": 0.005687442068395281,
+     "liste": "de départ",
+     "force": 100,
+     "dose": 1.0,
+     "essais": 1
+    },
+    {
+     "tour": "2. Moins sûr de lui",
+     "gain": -0.00030604764059764117,
+     "bas": -0.003214876097975537,
+     "haut": 0.0024008683295415226,
+     "liste": "de départ",
+     "force": 10000,
+     "dose": 0.25,
+     "essais": 9
+    },
+    {
+     "tour": "3. Indices politiques corrigés",
+     "gain": -0.0005990969874801476,
+     "bas": -0.003552542414950699,
+     "haut": 0.0022266385738085514,
+     "liste": "indices politiques corrigés",
+     "force": 10000,
+     "dose": 0.25,
+     "essais": 9
+    },
+    {
+     "tour": "4. Nouveaux indicateurs",
+     "gain": -0.0010305866644970318,
+     "bas": -0.003856668260471724,
+     "haut": 0.0017057054959021386,
+     "liste": "avec les 9 nouveaux",
+     "force": 10000,
+     "dose": 0.25,
+     "essais": 9
+    },
+    {
+     "tour": "5. Moins d'indicateurs, mieux choisis",
+     "gain": 0.00018995895285084025,
+     "bas": -0.0022652038611040413,
+     "haut": 0.002707448002109655,
+     "liste": "peur seule",
+     "force": 1000,
+     "dose": 0.25,
+     "essais": 36
+    },
+    {
+     "tour": "6. Arbres de décision",
+     "gain": -0.005282412949579755,
+     "bas": -0.013201353537781926,
+     "haut": 0.0031486057503810035,
+     "liste": "l'essentiel",
+     "force": "arbres",
+     "dose": 0.25,
+     "essais": 6
+    }
+   ],
+   "choix": {
+    "liste": "peur seule",
+    "force": 1000,
+    "dose": 0.25,
+    "gain": 0.00018995895285084025,
+    "bas": -0.0022652038611040413,
+    "haut": 0.002707448002109655
+   },
+   "examen": {
+    "gain": -0.001023822122747389,
+    "bas": -0.004042505906667494,
+    "haut": 0.0017280692778422128
+   },
+   "examen_depart": {
+    "gain": -0.02261469647856958,
+    "bas": -0.10647151930154311,
+    "haut": 0.05806778184359579
+   }
+  },
+  {
+   "nom": "Hausse sur 3 mois",
+   "h": 63,
+   "seuil": null,
+   "tours": [
+    {
+     "tour": "1. Modèle de départ",
+     "gain": -0.12661881324902072,
+     "bas": -0.4193561850116499,
+     "haut": 0.11178494758883677,
+     "liste": "de départ",
+     "force": 100,
+     "dose": 1.0,
+     "essais": 1
+    },
+    {
+     "tour": "2. Moins sûr de lui",
+     "gain": 0.0026217864656426703,
+     "bas": -0.05108005099987781,
+     "haut": 0.0545365784569365,
+     "liste": "de départ",
+     "force": 100,
+     "dose": 0.25,
+     "essais": 9
+    },
+    {
+     "tour": "3. Indices politiques corrigés",
+     "gain": -0.0011265277192469706,
+     "bas": -0.009510550854246872,
+     "haut": 0.006629009631236786,
+     "liste": "indices politiques corrigés",
+     "force": 10000,
+     "dose": 0.25,
+     "essais": 9
+    },
+    {
+     "tour": "4. Nouveaux indicateurs",
+     "gain": -0.0028159519123589338,
+     "bas": -0.011924820878842016,
+     "haut": 0.005066974033406888,
+     "liste": "avec les 9 nouveaux",
+     "force": 10000,
+     "dose": 0.25,
+     "essais": 9
+    },
+    {
+     "tour": "5. Moins d'indicateurs, mieux choisis",
+     "gain": 0.0069311772707235835,
+     "bas": -0.017714094054121592,
+     "haut": 0.03333296518583685,
+     "liste": "peur seule",
+     "force": 100,
+     "dose": 0.5,
+     "essais": 36
+    },
+    {
+     "tour": "6. Arbres de décision",
+     "gain": -0.015034197147509337,
+     "bas": -0.032718267426847664,
+     "haut": 0.0023649758491756942,
+     "liste": "l'essentiel",
+     "force": "arbres",
+     "dose": 0.25,
+     "essais": 6
+    }
+   ],
+   "choix": {
+    "liste": "peur seule",
+    "force": 100,
+    "dose": 0.5,
+    "gain": 0.0069311772707235835,
+    "bas": -0.017714094054121592,
+    "haut": 0.03333296518583685
+   },
+   "examen": {
+    "gain": -0.01261751782692482,
+    "bas": -0.04043584126095865,
+    "haut": 0.013025330131725405
+   },
+   "examen_depart": {
+    "gain": -0.01461258562202931,
+    "bas": -0.16977721470840557,
+    "haut": 0.12617856217171755
+   }
+  },
+  {
+   "nom": "Hausse sur 1 an",
+   "h": 252,
+   "seuil": null,
+   "tours": [
+    {
+     "tour": "1. Modèle de départ",
+     "gain": -0.23193441364124437,
+     "bas": -0.6256126438560071,
+     "haut": 0.07223483656348477,
+     "liste": "de départ",
+     "force": 100,
+     "dose": 1.0,
+     "essais": 1
+    },
+    {
+     "tour": "2. Moins sûr de lui",
+     "gain": 0.009931459575927266,
+     "bas": -0.048777650191229024,
+     "haut": 0.07927923899088542,
+     "liste": "de départ",
+     "force": 100,
+     "dose": 0.25,
+     "essais": 9
+    },
+    {
+     "tour": "3. Indices politiques corrigés",
+     "gain": 0.001395347841390289,
+     "bas": -0.015308686169197741,
+     "haut": 0.01580546567300212,
+     "liste": "indices politiques corrigés",
+     "force": 10000,
+     "dose": 0.5,
+     "essais": 9
+    },
+    {
+     "tour": "4. Nouveaux indicateurs",
+     "gain": 0.005754955893948025,
+     "bas": -0.011875863206775562,
+     "haut": 0.021431878956894083,
+     "liste": "avec les 9 nouveaux",
+     "force": 10000,
+     "dose": 0.5,
+     "essais": 9
+    },
+    {
+     "tour": "5. Moins d'indicateurs, mieux choisis",
+     "gain": 0.011690074156201756,
+     "bas": -0.004905469907221658,
+     "haut": 0.030361210068675946,
+     "liste": "santé de l'économie",
+     "force": 10000,
+     "dose": 1.0,
+     "essais": 36
+    },
+    {
+     "tour": "6. Arbres de décision",
+     "gain": -0.023536480498273536,
+     "bas": -0.055741566843860633,
+     "haut": 0.006881194650179293,
+     "liste": "l'essentiel",
+     "force": "arbres",
+     "dose": 0.25,
+     "essais": 6
+    }
+   ],
+   "choix": {
+    "liste": "santé de l'économie",
+    "force": 10000,
+    "dose": 1.0,
+    "gain": 0.011690074156201756,
+    "bas": -0.004905469907221658,
+    "haut": 0.030361210068675946
+   },
+   "examen": {
+    "gain": -0.05896695656051288,
+    "bas": -0.13347261651933337,
+    "haut": -0.0011915319150504942
+   },
+   "examen_depart": {
+    "gain": -0.14727174237371762,
+    "bas": -0.5588615440245355,
+    "haut": 0.1450712098686377
+   }
+  },
+  {
+   "nom": "Chute de 10 % dans les 3 mois",
+   "h": 63,
+   "seuil": 0.1,
+   "tours": [
+    {
+     "tour": "1. Modèle de départ",
+     "gain": -0.05449011040527074,
+     "bas": -0.477935602364132,
+     "haut": 0.32710589251291583,
+     "liste": "de départ",
+     "force": 100,
+     "dose": 1.0,
+     "essais": 1
+    },
+    {
+     "tour": "2. Moins sûr de lui",
+     "gain": 0.07950273997506437,
+     "bas": -0.12221433523397911,
+     "haut": 0.31910263058784527,
+     "liste": "de départ",
+     "force": 1000,
+     "dose": 1.0,
+     "essais": 9
+    },
+    {
+     "tour": "3. Indices politiques corrigés",
+     "gain": 0.07320513947515152,
+     "bas": -0.11909866715091272,
+     "haut": 0.3057427411308536,
+     "liste": "indices politiques corrigés",
+     "force": 1000,
+     "dose": 1.0,
+     "essais": 9
+    },
+    {
+     "tour": "4. Nouveaux indicateurs",
+     "gain": 0.05815628009501235,
+     "bas": -0.0405544546635149,
+     "haut": 0.20355428461708905,
+     "liste": "avec les 9 nouveaux",
+     "force": 1000,
+     "dose": 0.5,
+     "essais": 9
+    },
+    {
+     "tour": "5. Moins d'indicateurs, mieux choisis",
+     "gain": 0.12324426848974862,
+     "bas": -0.060326012087115466,
+     "haut": 0.36441409995706864,
+     "liste": "peur et tendance",
+     "force": 100,
+     "dose": 1.0,
+     "essais": 36
+    },
+    {
+     "tour": "6. Arbres de décision",
+     "gain": 0.03633985831972454,
+     "bas": -0.05552931352941944,
+     "haut": 0.1675988501471885,
+     "liste": "avec les 9 nouveaux",
+     "force": "arbres",
+     "dose": 0.5,
+     "essais": 6
+    }
+   ],
+   "choix": {
+    "liste": "peur et tendance",
+    "force": 100,
+    "dose": 1.0,
+    "gain": 0.12324426848974862,
+    "bas": -0.060326012087115466,
+    "haut": 0.36441409995706864
+   },
+   "examen": {
+    "gain": -0.015055031990263512,
+    "bas": -0.1229793218777,
+    "haut": 0.06568766205190937
+   },
+   "examen_depart": {
+    "gain": -0.04162833173109912,
+    "bas": -0.18728604673595803,
+    "haut": 0.06970948717317277
+   }
+  },
+  {
+   "nom": "Chute de 10 % dans l'année",
+   "h": 252,
+   "seuil": 0.1,
+   "tours": [
+    {
+     "tour": "1. Modèle de départ",
+     "gain": -0.0628071759833946,
+     "bas": -0.41013565483942954,
+     "haut": 0.28363451652891286,
+     "liste": "de départ",
+     "force": 100,
+     "dose": 1.0,
+     "essais": 1
+    },
+    {
+     "tour": "2. Moins sûr de lui",
+     "gain": 0.05306751339243166,
+     "bas": -0.06013324839898908,
+     "haut": 0.18164465601817398,
+     "liste": "de départ",
+     "force": 1000,
+     "dose": 0.5,
+     "essais": 9
+    },
+    {
+     "tour": "3. Indices politiques corrigés",
+     "gain": 0.04387464142629791,
+     "bas": -0.031935545696918324,
+     "haut": 0.13237623882236407,
+     "liste": "indices politiques corrigés",
+     "force": 10000,
+     "dose": 1.0,
+     "essais": 9
+    },
+    {
+     "tour": "4. Nouveaux indicateurs",
+     "gain": 0.0476114188467888,
+     "bas": -0.03954914082215864,
+     "haut": 0.13882256521179012,
+     "liste": "avec les 9 nouveaux",
+     "force": 10000,
+     "dose": 1.0,
+     "essais": 9
+    },
+    {
+     "tour": "5. Moins d'indicateurs, mieux choisis",
+     "gain": 0.07086353986263434,
+     "bas": -0.06066202189358837,
+     "haut": 0.18470348830422834,
+     "liste": "peur seule",
+     "force": 1000,
+     "dose": 1.0,
+     "essais": 36
+    },
+    {
+     "tour": "6. Arbres de décision",
+     "gain": 0.021383934644496852,
+     "bas": -0.0912230565943944,
+     "haut": 0.12712199644565508,
+     "liste": "l'essentiel",
+     "force": "arbres",
+     "dose": 0.5,
+     "essais": 6
+    }
+   ],
+   "choix": {
+    "liste": "peur seule",
+    "force": 1000,
+    "dose": 1.0,
+    "gain": 0.07086353986263434,
+    "bas": -0.06066202189358837,
+    "haut": 0.18470348830422834
+   },
+   "examen": {
+    "gain": -0.0748681201662454,
+    "bas": -0.21624604018817828,
+    "haut": 0.04961961768804402
+   },
+   "examen_depart": {
+    "gain": -0.18835924151777872,
+    "bas": -0.4111553086497003,
+    "haut": 0.043632568886082135
+   }
+  }
+ ],
+ "lecon": {
+  "episodes": [
+   {
+    "sommet": "03/2000",
+    "creux": "09/2001",
+    "baisse": -0.36770847518635086,
+    "p": 0.08648035534552898,
+    "base": 0.051985264019647974,
+    "vu": true,
+    "perdu": 0.0,
+    "cause": "Éclatement de la bulle internet",
+    "oubli": "La cherté des actions"
+   },
+   {
+    "sommet": "01/2002",
+    "creux": "07/2002",
+    "baisse": -0.31966464630311786,
+    "p": 0.2349089809172821,
+    "base": 0.11043153244988108,
+    "vu": true,
+    "perdu": 0.0,
+    "cause": "Suite de la bulle internet, scandales comptables",
+    "oubli": "La confiance dans les comptes des entreprises"
+   },
+   {
+    "sommet": "08/2002",
+    "creux": "10/2002",
+    "baisse": -0.19314428179462761,
+    "p": 0.436729877061249,
+    "base": 0.11043153244988108,
+    "vu": true,
+    "perdu": 0.0,
+    "cause": "Suite de la bulle internet",
+    "oubli": "Déjà en alerte : la baisse était en cours"
+   },
+   {
+    "sommet": "11/2002",
+    "creux": "03/2003",
+    "baisse": -0.1471343374129186,
+    "p": 0.3507563416763291,
+    "base": 0.11043153244988108,
+    "vu": true,
+    "perdu": 0.0,
+    "cause": "Suite de la bulle internet, guerre d'Irak en vue",
+    "oubli": "Déjà en alerte : la baisse était en cours"
+   },
+   {
+    "sommet": "10/2007",
+    "creux": "11/2008",
+    "baisse": -0.5192537515864695,
+    "p": 0.06858841802384741,
+    "base": 0.11661113755354593,
+    "vu": false,
+    "perdu": -0.08048427865583285,
+    "cause": "Crise des subprimes puis faillite de Lehman",
+    "oubli": "La dette cachée dans les banques"
+   },
+   {
+    "sommet": "01/2009",
+    "creux": "03/2009",
+    "baisse": -0.27620624750026523,
+    "p": 0.7348857682562727,
+    "base": 0.14003399915002124,
+    "vu": true,
+    "perdu": 0.0,
+    "cause": "Suite de la crise financière",
+    "oubli": "Déjà en alerte : la baisse était en cours"
+   },
+   {
+    "sommet": "04/2010",
+    "creux": "07/2010",
+    "baisse": -0.15994677274011782,
+    "p": 0.029356027429721626,
+    "base": 0.15248083904800322,
+    "vu": false,
+    "perdu": -0.12040784768648238,
+    "cause": "Crise de la dette grecque",
+    "oubli": "La dette des États européens"
+   },
+   {
+    "sommet": "04/2011",
+    "creux": "10/2011",
+    "baisse": -0.19388242072358453,
+    "p": 0.05135201494401696,
+    "base": 0.15163147792706333,
+    "vu": false,
+    "perdu": -0.11993168194667958,
+    "cause": "Dette européenne et perte du triple A américain",
+    "oubli": "Le bras de fer politique sur la dette américaine"
+   },
+   {
+    "sommet": "05/2015",
+    "creux": "02/2016",
+    "baisse": -0.14160750444640424,
+    "p": 0.07230017437249253,
+    "base": 0.13722651222651222,
+    "vu": false,
+    "perdu": -0.11151110830527466,
+    "cause": "Ralentissement chinois et dévaluation du yuan",
+    "oubli": "L'économie chinoise"
+   },
+   {
+    "sommet": "01/2018",
+    "creux": "02/2018",
+    "baisse": -0.10159530548956275,
+    "p": 0.03419483350428634,
+    "base": 0.13627886960263952,
+    "vu": false,
+    "perdu": null,
+    "cause": "Débouclage brutal de paris sur le calme du marché",
+    "oubli": "Le trop grand calme : tout le monde pariait du même côté"
+   },
+   {
+    "sommet": "09/2018",
+    "creux": "12/2018",
+    "baisse": -0.19778210435681998,
+    "p": 0.05396747586603137,
+    "base": 0.13627886960263952,
+    "vu": false,
+    "perdu": -0.09282950050115157,
+    "cause": "Hausse des taux de la Fed et guerre commerciale",
+    "oubli": "Les droits de douane"
+   },
+   {
+    "sommet": "02/2020",
+    "creux": "03/2020",
+    "baisse": -0.3392496000265327,
+    "p": 0.05664447098855223,
+    "base": 0.13567032378913568,
+    "vu": false,
+    "perdu": -0.12755782942204108,
+    "cause": "Pandémie de Covid-19",
+    "oubli": "Rien : aucun indicateur économique ne voit un virus"
+   },
+   {
+    "sommet": "01/2022",
+    "creux": "10/2022",
+    "baisse": -0.2542509661923039,
+    "p": 0.06825865999385862,
+    "base": 0.13560596565985714,
+    "vu": false,
+    "perdu": -0.11905616767387517,
+    "cause": "Inflation, hausses de taux, guerre en Ukraine",
+    "oubli": "La vitesse des hausses de taux à venir"
+   },
+   {
+    "sommet": "07/2023",
+    "creux": "10/2023",
+    "baisse": -0.10276617093291363,
+    "p": 0.05892924474463643,
+    "base": 0.14580801944106925,
+    "vu": false,
+    "perdu": null,
+    "cause": "Remontée des taux longs",
+    "oubli": "Le retour de taux élevés pour longtemps"
+   },
+   {
+    "sommet": "02/2025",
+    "creux": "04/2025",
+    "baisse": -0.1890220618428401,
+    "p": 0.07417042421292713,
+    "base": 0.13765460375629868,
+    "vu": false,
+    "perdu": -0.12168158243133176,
+    "cause": "Annonce de droits de douane massifs",
+    "oubli": "Une décision politique, prise en quelques jours"
+   },
+   {
+    "sommet": "10/2026",
+    "creux": "12/2026",
+    "baisse": -0.11836276754463781,
+    "p": 0.07918421990855941,
+    "base": 0.14061456245824983,
+    "vu": false,
+    "perdu": -0.11619748720568679,
+    "cause": "Chute des valeurs de l'IA, doutes sur Nvidia et craintes sur les taux",
+    "oubli": "Le poids énorme de quelques valeurs d'IA dans l'indice"
+   }
+  ],
+  "part_alerte": 0.1234247590808006,
+  "juste": 0.1891891891891892,
+  "hors_alerte": 0.10993657505285412
+ }
+}
