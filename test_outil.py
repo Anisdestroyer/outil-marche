@@ -1,6 +1,6 @@
 """Contrôles de l'outil. Lancer : .venv/bin/python test_outil.py"""
 import unittest, numpy as np, pandas as pd
-import donnees as D, modele as M, actualite as A, rapport as R, carnet as C, entrainement as E
+import donnees as D, modele as M, actualite as A, rapport as R, carnet as C, entrainement as E, ampleur as P, boucle as B
 
 
 class Tests(unittest.TestCase):
@@ -100,6 +100,27 @@ class TestsCarnet(unittest.TestCase):
     def test_baisses(self):
         c = pd.Series([100, 95, 85, 90, 101, 99.], pd.bdate_range("2020", periods=6)); (s, t, p), = E.baisses(c)
         self.assertEqual((s, t), (c.index[0], c.index[2])); self.assertAlmostEqual(p, -.15)
+
+
+class TestsBoucle(unittest.TestCase):
+    def test_regression_retrouve_les_coefficients(self):
+        r = np.random.default_rng(0); X = r.normal(size=(40000, 2)); y = (r.random(40000) < 1 / (1 + np.exp(-(.3 + .8 * X[:, 0] - .5 * X[:, 1])))).astype(float)
+        np.testing.assert_allclose(B.reg_log(X, y, .1), [.3, .8, -.5], atol=.05)
+
+    def test_boucle_ignore_les_reponses_futures(self):
+        d = pd.bdate_range("1995", "2009", freq="5B"); r = np.random.default_rng(0)
+        t = pd.DataFrame({"a": r.normal(size=len(d)), "_y": r.integers(0, 2, len(d)).astype(float), "_fin": d + pd.Timedelta(days=90)}, d)
+        u = t.copy(); k = u["_fin"] >= "2004"; u.loc[k, "_y"] = 1 - u.loc[k, "_y"]
+        p, q = (B.prevoir({"m": z}, {"m": z}, ["a"], 10, [(2004, 2007)]) for z in (t, u))
+        pd.testing.assert_series_equal(p["p"], q["p"]); pd.testing.assert_series_equal(p["base"], q["base"])
+
+    def test_fourchettes(self):
+        r = np.random.default_rng(1); d = pd.bdate_range("1990", periods=8000)
+        c = pd.Series(100 * np.exp(np.cumsum(r.normal(0, .01, 8000))), d); p = pd.Series(np.log(.01 * 252 ** .5), d)
+        b, h, v = P.fourchettes(p, c, 21); k = b.notna() & v.notna()
+        self.assertAlmostEqual(float(((v >= b) & (v <= h))[k].mean()), .8, delta=.05)
+        c2 = c.copy(); c2["2010":] *= np.linspace(1, 3, len(c2["2010":]))    # changer le futur ne change pas le passé
+        pd.testing.assert_series_equal(b[:"2009"], P.fourchettes(p, c2, 21)[0][:"2009"])
 
 
 class TestsActualite(unittest.TestCase):

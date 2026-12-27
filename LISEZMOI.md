@@ -11,6 +11,8 @@ Estime la probabilité que le S&P 500 et les actions mondiales montent ou chuten
 | `modele.py` | probabilités, test année par année depuis 2000, simulations |
 | `outil.py` / `rapport.py` | calcul complet / page de résultats |
 | `entrainement.py` | apprentissage par l'erreur : réglages choisis sur 2000-2015, examen sur 2016 et après. Résultat figé dans `entrainement.json` : ne pas relancer l'examen avec d'autres réglages |
+| `ampleur.py` | fourchettes de prix à 1 mois, 3 mois et 1 an (seule partie validée) ; réglages figés dans `ampleur.json` |
+| `boucle.py` | grande boucle : 6 437 essais sur 4 pays, examen sur 5 autres, aucun modèle validé ; résultat figé dans `boucle.json` |
 | `carnet.py` | écrit les prédictions du jour (`donnees/carnet.csv`) et corrige les anciennes |
 | `test_outil.py` | contrôles : `.venv/bin/python test_outil.py` |
 

@@ -105,6 +105,21 @@ def lignes(c):
     return "".join(o) + '<line id="curseur" class="gr" style="display:none;stroke:var(--t2)" y1="10" y2="330"/></svg>'
 
 
+def section_fourchettes(l):
+    lig = [[f'{escape(e["marche"])}, {e["nom"]}', f'<b>{sg(e["bas"], 0)} à {sg(e["haut"], 0)}</b>', f'{e["cours"]*(1+e["bas"]):,.0f} à {e["cours"]*(1+e["haut"]):,.0f} points'.replace(",", " "),
+            f'{pc(e["couverture"])} du temps' + (" (un peu trop large)" if e["couverture"] > .88 else "")] for e in l]
+    return f"""<h2>Fourchettes : jusqu'où ça peut aller</h2><p>Environ 8 chances sur 10 que le marché finisse dans la fourchette. C'est la partie de l'outil qui a réussi son examen : la dernière colonne dit combien de fois c'était juste depuis 2016.</p>
+{table(["Marché et durée", "Variation", "Niveau de l'indice", "Resté dedans depuis 2016"], lig)}<p class="d">Il reste 2 chances sur 10 d'en sortir, parfois de beaucoup. Hors dividendes.</p>"""
+
+
+def section_boucle(b):
+    q = b["questions"]; n = sum(e["essais"] for e in q); val = [e for e in q if e["valide"]]
+    t = table(["Question", "Entraînement, 4 pays", "Mêmes pays depuis 2016", "5 pays jamais vus", "Verdict"],
+              [[escape(e["nom"]), sg(e["entrainement"]["gain"]), sg(e["examen_a"]["gain"]), f'<b>{sg(e["examen_b"]["gain"])}</b>', "validé" if e["valide"] else "refusé"] for e in q])
+    return f"""<h2>La grande boucle : {f"{n:,}".replace(",", " ")} essais</h2><p>L'outil a gardé ses meilleurs réglages, les a modifiés et a recommencé, sur les États-Unis, l'Allemagne, le Japon et le Royaume-Uni avant 2016. Il a ensuite été jugé sur Hong Kong, l'Australie, le Canada, la Suisse et la Corée.</p>
+<p>{f"<b>{len(val)} question(s) validée(s).</b>" if val else "<b>Aucune question validée.</b> Plus il s'améliorait à l'entraînement, plus il se trompait sur les pays inconnus : il apprenait le passé par cœur. Continuer la boucle le rendrait pire."}</p>{t}"""
+
+
 def section_entrainement(t, c):
     q = lambda v: sg(v["gain"])
     ch3 = next(e for e in t["questions"] if e["seuil"] and e["h"] == 63)
@@ -187,8 +202,8 @@ def onglets(h):
     avant, reste = h.split("<main>", 1); corps, apres = reste.split("</main>", 1)
     bouts = corps.split("<h2>"); sec = {k: "" for k, _ in ONGLETS}; sec["marche"] = bouts[0]
     for b in bouts[1:]:
-        k = ("actualite" if b.startswith("Guerres") else "marche" if b.startswith(("Toutes les prob", "Où en est"))
-             else "entrainement" if b.startswith(("Ce que l'outil a appris", "Carnet")) else "details")
+        k = ("actualite" if b.startswith("Guerres") else "marche" if b.startswith(("Toutes les prob", "Où en est", "Fourchettes"))
+             else "entrainement" if b.startswith(("Ce que l'outil a appris", "Carnet", "La grande boucle")) else "details")
         sec[k] += "<h2>" + b
     nav = '<nav role="tablist" aria-label="Rubriques">' + "".join(f'<button role="tab" data-v="{k}" aria-selected="false">{n}</button>' for k, n in ONGLETS) + "</nav>"
     return avant + nav + "<main>" + "".join(f'<section data-s="{k}"{"" if k == "marche" else " hidden"}>{v}</section>' for k, v in sec.items()) + "</main>" + apres
@@ -225,6 +240,7 @@ def ecrire(r):
 <h1>Le marché va-t-il monter ou baisser ?</h1><p class="d">S&amp;P 500, données au {jour}. Outil d'étude, pas un conseil d'achat ou de vente.</p>{al}
 <div class="tuiles">{tuiles}</div>{verdict}
 <p><b>Secousses attendues :</b> le mois à venir s'annonce {calme} la moyenne, avec un mouvement typique d'environ ±{pc(mois,1)} sur le mois. Cette prévision-là a fait ses preuves : elle réduit l'erreur de {pc(r['vol']['r2_moyenne'])} par rapport à la moyenne historique. Elle ne dit pas dans quel sens ça bougera.</p>
+{section_fourchettes(r["ampleur"])}
 {actu}
 {{ENTRAINEMENT}}
 <h2>Toutes les probabilités du marché</h2><p class="d">Une « chute » compte dès que le cours passe une fois sous le seuil pendant la période, même s'il remonte ensuite.</p>{det}
@@ -243,6 +259,6 @@ def ecrire(r):
 <li>À 1 an, il n'y a qu'environ 26 périodes indépendantes depuis 2000 : c'est peu.</li></ul>
 <p class="d">Sources : Yahoo Finance (cours), FRED (taux, crédit, VIX, chômage, inflation, incertitude politique de Baker, Bloom et Davis), Caldara et Iacoviello (risque géopolitique), Kalshi et Manifold (probabilités d'événements), Le Monde, France 24, BBC, Al Jazeera et Fed (titres).</p>
 </main><div id="b"></div><script type="application/json" id="dc">{json.dumps(r['courbes'], ensure_ascii=False)}</script><script>{JS}</script></body></html>"""
-    h = onglets(h.replace("{ENTRAINEMENT}", section_entrainement(r["entrainement"], r["carnet"])))
+    h = onglets(h.replace("{ENTRAINEMENT}", section_entrainement(r["entrainement"], r["carnet"]).replace("<h2>Carnet", section_boucle(r["boucle"]) + "<h2>Carnet", 1)))
     f = Path(__file__).parent / "rapport.html"; f.write_text(h)
     return f

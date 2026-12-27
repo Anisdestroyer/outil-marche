@@ -1,10 +1,10 @@
 """Point d'entrée : met à jour les données, recalcule tout, écrit rapport.html et resultats.json."""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-import json, sys
+import json
 from pathlib import Path
 import numpy as np, pandas as pd
-import donnees as D, modele as M, actualite as A, carnet as C
+import donnees as D, modele as M, actualite as A, carnet as C, ampleur as P
 
 ICI = Path(__file__).parent
 EN_LIGNE = os.environ.get("GITHUB_ACTIONS") == "true"      # le carnet n'est écrit que par la mise à jour en ligne
@@ -60,7 +60,7 @@ def calculer():
     # 1 jour : pas de réglage appris, mais une réponse dès le lendemain
     un = {"nom": "Hausse sur 1 jour", "h": 1, "seuil": None, "choix": {"liste": "peur seule", "force": 1000, "dose": 1.}}
     car = C.bilan(C.corriger(C.ajouter(C.predire(sp, xp, [un] + ent["questions"]), ecrire=EN_LIGNE), sp, xp))
-    return {"entrainement": ent, "carnet": car, "date": str(xs.dropna().index[-1].date()), "alertes": alertes, "etudes": et, "vol": vol, "sims": sims,
+    return {"ampleur": P.calculer(json.loads((ICI / "ampleur.json").read_text())), "boucle": json.loads((ICI / "boucle.json").read_text()), "entrainement": ent, "carnet": car, "date": str(xs.dropna().index[-1].date()), "alertes": alertes, "etudes": et, "vol": vol, "sims": sims,
             "courbes": {"mois": cb.index.tolist(), **{k: cb[k].tolist() for k in cb}}, "freq": freq,
             "evenements": M.evenements(sp, macro, xs), "contexte": ctx, "sources": src}
 
