@@ -1,5 +1,7 @@
 """Contrôles de l'outil. Lancer : .venv/bin/python test_outil.py"""
-import unittest, numpy as np, pandas as pd
+import json, unittest
+from pathlib import Path
+import numpy as np, pandas as pd
 import donnees as D, modele as M, actualite as A, rapport as R, carnet as C, entrainement as E, ampleur as P, boucle as B
 
 
@@ -159,6 +161,103 @@ class TestsActualite(unittest.TestCase):
         h = R.section_actu({"quand": "", "questions": [q], "n_articles": 1}, .3)
         for mal in ("<script>x", "<img", '"onclick="'): self.assertNotIn(mal, h)
         self.assertIn("Aucune probabilité", R.section_actu({"questions": []}, .3))
+
+
+class TestsVeille(unittest.TestCase):
+    T = TestsActualite.T
+
+    def test_flux_de_toutes_les_formes(self):
+        import veille as V
+        d = "2026-12-27T10:00:00Z"
+        atom = f'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>a</title><link rel="alternate" href="https://x.fr/1"/><published>{d}</published></entry><entry><title>b</title><link href="javascript:x"/><published>{d}</published></entry></feed>'
+        rdf = f'<rdf:RDF xmlns:rdf="r" xmlns="http://purl.org/rss/1.0/" xmlns:dc="d"><item><title>c</title><link>https://x.fr/2</link><dc:date>{d}</dc:date></item><item><title>vieux</title><link>https://x.fr/3</link><dc:date>2026-10-01T10:00:00Z</dc:date></item></rdf:RDF>'
+        self.assertEqual([a["titre"] for x in (atom, rdf) for a in V.lire_flux("BBC", x.encode(), self.T)], ["a", "c"])
+        with self.assertRaises(ValueError): V.lire_flux("s", b'<!DOCTYPE a [<!ENTITY x "y">]><rss/>', self.T)
+
+    def test_sujets_et_camps(self):
+        import veille as V
+        art = [{"source": s, "titre": t, "lien": "https://x.fr", "date": str(i)} for i, (s, t) in enumerate([("TASS", "Iran condemns strike on Cuba"), ("BBC", "Strike on Cuba"), ("BBC", "Havana port"), ("Le Monde", "Aujourd'hui, j'ai faim"), ("Le Monde", "L’IA en crise")])]
+        r = V.croiser(art); c = {x["cle"]: x for x in r["cuba"]["camps"]}
+        self.assertEqual((c["etat"]["n"], c["public"]["n"], len(c["public"]["titres"]), c["enquete"]["n"]), (1, 2, 1, 0)); self.assertEqual(r["ia"]["n"], 1)
+
+    def test_nouvelles_utiles(self):
+        import veille as V
+        y = lambda t: {"source": "Yahoo Finance", "titre": t, "lien": "https://x.fr", "date": "1"}; f = {"nom": "TSMC", "t": "TSM"}
+        n = V.nouvelles(f, [y("TSMC raises spending"), y("Should You Buy TSMC Now?"), y("Copper rallies")], [y("Taiwan Semiconductor sued")])
+        self.assertEqual((n["n"], n["ecartes"]), (2, 1)); self.assertFalse(V.parle_de({"nom": "Visa", "t": "V"}, "Visa rules for students", True)); self.assertFalse(V.parle_de({"nom": "Michelin", "t": "ML.PA"}, "Michelin-honored restaurant"))
+
+    def test_analyses_completes(self):
+        import datetime, veille as V
+        D = V.dessous(datetime.date(2027, 1, 20)); self.assertEqual(set(D), set(V.THEMES))
+        for d in D.values():
+            self.assertEqual(d["age"], 23)
+            for k in ("raconte", "gagne", "manque", "change", "sources"): self.assertTrue(d[k])
+            for _, u in d["sources"]: self.assertTrue(u.startswith("https://"))
+
+    def test_page_echappe_la_presse(self):
+        import veille as V
+        v = {"n": 1, "sources": 2, "muettes": [], "themes": V.croiser([{"source": "BBC", "titre": "Cuba <img onerror=x>", "lien": 'https://a"onclick="x', "date": "1"}])}
+        h = R.section_dessous(v); self.assertIn("Cuba &lt;img", h)
+        for mal in ("<img", '"onclick="'): self.assertNotIn(mal, h)
+
+    def test_liens_retrouves(self):
+        import recherche as Q
+        rng = np.random.default_rng(1); j = pd.date_range("2020", periods=200, freq="W-FRI"); m, x = (pd.Series(rng.normal(0, .02, 200), j) for _ in "ab")
+        l = Q.liens(1.2 * m + .8 * x + rng.normal(0, .005, 200), pd.DataFrame({"marche": m, "SMH": m + x})); self.assertAlmostEqual(l["SMH"][0], .8, delta=.1); self.assertAlmostEqual(l["marche"][0], 1.2, delta=.15)
+
+
+class TestsActions(unittest.TestCase):
+    def test_mesures_sans_futur(self):
+        import actions as T
+        rng = np.random.default_rng(0); j = pd.bdate_range("2010", periods=1500); c = pd.Series(np.exp(np.cumsum(rng.normal(0, .01, 1500))), j)
+        d = pd.DataFrame({"c": c, "amp": .01}); v = pd.Series(-1.5, j); a = T.mesures(d, v, v); d2 = d.copy(); d2.iloc[1200:] *= 3; v2 = v.copy(); v2.iloc[1200:] = 0
+        pd.testing.assert_frame_equal(a.iloc[:1200], T.mesures(d2, v2, v2).iloc[:1200])
+
+    def test_ratios(self):
+        import actions as T
+        c = {"OrdinarySharesNumber": (1e9, None, "2025"), "NetIncome": (5e9, "USD", "2025"), "TotalDebt": (4e10, "USD", "2025")}; usd = {"USD": 1., "GBP": 2.}
+        r = T.ratios(c, 5000, "GBp", usd); self.assertEqual((r["per"], r["dette"], r["tresor"]), (20., .4, None))      # 50 livres = 100 $
+        self.assertIsNone(T.ratios(c, 5, "XXX", usd)["per"]); self.assertEqual(T.tri_islamique({"activite": ""}, r)[0], "non")
+        self.assertEqual(T.tri_islamique({"activite": "?x"}, {"dette": .1, "tresor": .1})[0], "verifier")
+
+    def test_examen_actions(self):
+        import actions as T, entrainement_actions as X
+        for r in json.loads((T.ICI / "actions.json").read_text())["durees"]:
+            self.assertEqual(r["valide"], r["examen"]["Actions jamais vues"]["agitation_vs_an"]["bas"] > 0)
+            if not r["valide"]: self.assertEqual(r["cols"], X.REF)
+            self.assertEqual(r["z"], sorted(r["z"])); self.assertEqual(r["zb"], sorted(r["zb"]))
+        L = [f["t"] for f in T.fiches()]; self.assertEqual(len(L), len(set(L))); self.assertFalse(set(L) & set(T.DECHUES))
+
+    def test_campagne(self):
+        """20 000 situations tirées au hasard à chaque mise à jour (1 million à la main : node tests_masse.js 1000000)."""
+        import shutil, subprocess
+        d = Path(__file__).parent
+        if not shutil.which("node") or not (d / "resultats.json").exists(): self.skipTest("node ou résultats absents")
+        r = subprocess.run(["node", "tests_masse.js", "20000", "42"], cwd=d, capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr[-500:])
+        self.assertEqual(json.loads(r.stdout)["KO"], {})
+
+    def test_script_de_la_page(self):
+        """Le script assemblé doit être lisible par un navigateur, sinon aucun onglet ne répond."""
+        import re, shutil, subprocess, tempfile
+        f = Path(__file__).parent / "rapport.html"
+        if not shutil.which("node") or not f.exists(): self.skipTest("node ou rapport absent")
+        js = re.findall(r"<script>(.*?)</script>", f.read_text(), re.S); self.assertEqual(len(js), 1)
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "page.js"; p.write_text(js[0]); r = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr[-500:])
+
+    def test_regles_avis(self):
+        import shutil, subprocess
+        if not shutil.which("node"): self.skipTest("node absent")
+        js = """const{avis,lireQuestion}=require('./avis.js'),A=require('assert');
+const x={nom:'TSMC',t:'TSM',b252:-.33,per:32,perte:false,annee:'2025',tri:'oui'},o={montant:100,deja:0,total:10000,duree:1260,coussin:true,tri:true,frais:1},v=(p,q)=>avis({...x,...q},{...o,...p});
+A.equal(v().g,0);A.equal(v({coussin:false}).g,2);A.equal(v({duree:21}).g,2);A.equal(v({duree:252}).g,1);A.equal(v({total:null}).g,1);A.equal(v({total:0}).g,2);
+A.equal(v({montant:900}).g,1);A.equal(v({montant:3000}).g,2);A.equal(v({montant:50}).g,1);A.equal(v({},{perte:true}).g,1);A.equal(v({},{per:null}).g,1);A.equal(v({},{per:80}).g,1);
+A.equal(v({},{tri:'non'}).g,2);A.equal(v({tri:false},{tri:'non'}).g,0);A.equal(v({montant:0,deja:100}).titre,'Raisonnable à garder');
+const m=v({montant:900}).place;A.ok(v({montant:m*.99}).g<=1&&v({montant:m*.9}).poids<v().max);
+const T=[{nom:'TSMC',t:'TSM'},{nom:'BP',t:'BP.L'},{nom:"L'Oréal",t:'OR.PA'},{nom:'Alphabet (Google)',t:'GOOGL'},{nom:'Visa',t:'V'}],q=s=>lireQuestion(s,T);
+A.deepEqual(q('Est-ce que je mets 1 500,50 € dans TSMC pendant 1 an ?'),{i:0,montant:1500.5,duree:252});A.equal(q("j'achète l’oreal").i,2);A.equal(q('google 20 euros 10 ans').i,3);A.equal(q('google 20 euros 10 ans').duree,1260);A.equal(q('visage 30€').i,null);"""
+        r = subprocess.run(["node", "-e", js], cwd=Path(__file__).parent, capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr[-800:])
 
 
 if __name__ == "__main__":

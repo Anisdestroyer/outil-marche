@@ -1,0 +1,20 @@
+/* Couleurs, tailles et polices. Vert et rouge : variations de cours seulement. Bleu, ambre, rouge plein : avis de prudence. */
+:root {
+  color-scheme: light;
+  --fond: #ffffff; --panneau: #f6f7f9; --creux: #eceef2; --trait: #e3e6eb; --bord: #868d99; --encre: #14171c; --doux: #59606c;
+  --hausse: #0a7a52; --baisse: #c62f2b; --accent: #2155d4; --ok: #2155d4; --ok-f: #e9effd; --attention: #8a5300; --attention-f: #fdf1dc; --stop: #b3261e; --stop-f: #fdeceb;
+  --s1: #257de0; --s2: #d9601f; --s3: #00906f; --s4: #a87300;
+  --police: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --t-xs: 0.75rem; --t-s: 0.875rem; --t-m: 1rem; --t-l: 1.125rem; --t-xl: 1.375rem; --t-prix: 2.25rem; --t-chiffre: 3.5rem;
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px;
+  --rayon: 8px; --rayon-g: 12px; --barre: 60px; --marge: 16px; --large: 1240px;
+  --f: var(--fond); --g: var(--panneau); --l: var(--trait); --t: var(--encre); --t2: var(--doux);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fond: #0e1013; --panneau: #171a1f; --creux: #22262d; --trait: #272b33; --bord: #6f7783; --encre: #eceef1; --doux: #9ca3af;
+    --hausse: #35c28c; --baisse: #f56b66; --accent: #86a9ff; --ok: #9dbaff; --ok-f: #1a2542; --attention: #f0b95a; --attention-f: #33270f; --stop: #ff9d97; --stop-f: #3a1a19;
+    --s1: #4a9af0; --s2: #ee7a3c; --s3: #1fb591; --s4: #d9a02a;
+  }
+}

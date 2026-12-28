@@ -23,3 +23,21 @@ Estime la probabilité que le S&P 500 et les actions mondiales montent ou chuten
 **À ne pas faire :** modifier les réglages jusqu'à ce que le test devienne bon. Le résultat serait beau et faux.
 
 L'outil ne passe aucun ordre et ne parie pas. Les probabilités d'événements s'accumulent dans `donnees/probabilites.csv` pour être notées plus tard. Réinstaller : `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
+
+## Onglet « Une action »
+- `actions.py` : 116 actions, cours, comptes, premier tri islamique ; applique chaque jour les réglages figés de `actions.json`.
+- `entrainement_actions.py` : entraînement du 27/12/2026 (49 140 essais sur 2000-2015, examen unique 2016-2026 sur 58 actions jamais vues et des vedettes déchues). Ne pas repasser l'examen avec d'autres réglages.
+- `avis.js` : règles de l'avis (poids, durée, épargne de sécurité, frais, prix, tri islamique). `action.js` : le formulaire.
+- L'avis juge la prudence d'un achat, jamais le sens du cours. Les montants saisis restent dans le navigateur.
+- `tests_masse.js` : campagne de contrôles au hasard avec un juge indépendant (`node tests_masse.js 1000000`) ; 20 000 cas à chaque mise à jour.
+
+## Interface (28/12/2026, style plateforme de bourse)
+- `tokens.css` : couleurs et tailles, jour et nuit. `base.css` : règles communes. `style.css` : les écrans. Police du téléphone, aucun fichier de police.
+- `graphe.js` : graphiques de cours (1 semaine à 5 ans, fourchette probable). `action.js` : le reste de l'interaction. `rapport.py` assemble le tout en une seule page.
+- Vert et rouge sont réservés aux variations de cours. L'avis utilise le bleu, l'ambre et le rouge, avec un texte.
+
+## Veille et dessous des cartes (28/12/2026)
+- `veille.py` : chaque jour, 34 sources de camps différents (États, privé, enquête, chercheurs) et les nouvelles de chaque action. Les articles publicitaires sont écartés. Une source en panne ne bloque rien.
+- `dessous.json` : analyses écrites et datées par sujet. Elles ne se mettent pas à jour seules : au-delà de 14 jours, la page le signale. Pour les rafraîchir, relire les sources, réécrire et changer la date.
+- `donnees/veille.csv` : nombre de titres par jour, par sujet et par action, pour tester plus tard si l'actualité aide à prévoir l'agitation.
+- `recherche.py` / `recherche.json` : méthodes issues d'études, examen unique sur 71 actions neuves. Ne pas le repasser. Seuls les liens avec l'IA, le pétrole et la Chine ont été retenus.

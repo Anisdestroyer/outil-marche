@@ -36,6 +36,10 @@ GUERRES = [
     ("L'Iran se dote de l'arme nucléaire", "Iran nuclear weapon by the end of 2030", r"^Will Iran (have|acquire) a nuclear weapon by", r"condition|2026",
      r"iran|téhéran|tehran", "Pétrole, puis inflation, puis taux d'intérêt."),
 ]
+IA = [
+    ("Éclatement de la bulle de l'IA", "AI bubble pop", r"^Will the AI bubble (pop|burst) before 20\d\d", r"^if|conditional", r"\bbulle\b|\bbubble\b", "Puces, centres de données et grandes valeurs technologiques : les plus lourdes des indices."),
+    ("Crise financière causée par l'IA", "AI crash", r"^Will AI cause a financial crash", r"^if|conditional", r"\bbulle\b|\bbubble\b", "Toutes les actions, par la dette qui finance les centres de données."),
+]
 # Kalshi : (série, nom, rubrique, forme, mots dans la presse, canal). « liste » = candidats, « date » = « avant telle date »
 KALSHI = [
     ("KXFRENCHPRES", "Présidentielle française 2027", "election", "liste", r"présidentielle (française|de 2027)|\b(le pen|bardella|lisnard|m[ée]lenchon)\b|french (presidential|election)|élysée",
@@ -122,7 +126,7 @@ def lire_kalshi(suivi, maintenant):
             "solide": "bonne" if vol > 300000 and ecart <= .03 else "moyenne", "lien": f"https://kalshi.com/markets/{serie.lower()}", "presse": presse, "canal": canal}
 
 
-def lire_manifold(suivi, maintenant):
+def lire_manifold(suivi, maintenant, rubrique="guerre"):
     nom, cherche, oui, non, presse, canal = suivi
     q = U.urlencode({"term": cherche, "filter": "open", "contractType": "BINARY", "sort": "liquidity", "limit": 40})
     l = [m for m in json.loads(curl(f"{MF}/search-markets?{q}")) if re.search(oui, m["question"], re.I) and not re.search(non, m["question"], re.I)]
@@ -136,7 +140,7 @@ def lire_manifold(suivi, maintenant):
         avant = b[0]["probAfter"] if b else None
     except Exception: pass
     n, j = m["uniqueBettorCount"], int((m["closeTime"] - t) / 864e5)
-    return {"nom": nom, "rubrique": "guerre", "forme": "date", "question": m["question"], "issues": [{"cle": m["id"], "nom": "Oui", "p": m["probability"], "avant": avant}],
+    return {"nom": nom, "rubrique": rubrique, "forme": "date", "question": m["question"], "issues": [{"cle": m["id"], "nom": "Oui", "p": m["probability"], "avant": avant}],
             "jours": j, "source": "Manifold, monnaie fictive", "suivi": f"{n} participants", "solide": "moyenne" if n >= 200 else "faible",
             "lien": m["url"] if m["url"].startswith("https://manifold.markets/") else "https://manifold.markets", "presse": presse, "canal": canal}
 
@@ -153,7 +157,7 @@ def lire_flux(nom, brut, maintenant, jours=7):
             d = d if d.tzinfo else d.replace(tzinfo=timezone.utc)
         except (TypeError, ValueError): continue
         if d < maintenant - timedelta(days=jours): continue
-        out.append({"source": nom, "titre": txt("title"), "resume": txt("description")[:400], "lien": lien, "date": d.astimezone(timezone.utc).isoformat()})
+        out.append({"source": nom, "titre": re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2190-\u21FF\uFE0F]\s*", "", txt("title")).replace(" — ", " : ").strip(), "resume": txt("description")[:400], "lien": lien, "date": d.astimezone(timezone.utc).isoformat()})
     return out
 
 
@@ -194,7 +198,7 @@ def lire(age_max_h=1):
 
     with ThreadPoolExecutor(8) as ex:                 # un seul fil pour Kalshi, qui limite le rythme
         fk = ex.submit(tout_kalshi)
-        fm = [ex.submit(essai, g[0], lambda g=g: lire_manifold(g, now)) for g in GUERRES]
+        fm = [ex.submit(essai, g[0], lambda g=g, r=r: lire_manifold(g, now, r)) for r, L in (("guerre", GUERRES), ("ia", IA)) for g in L]
         ff = [ex.submit(essai, n, lambda n=n, u=u: lire_flux(n, curl(u, 2), now)) for n, u in FLUX.items()]
         questions = [q for q in (f.result() for f in fm) if q] + fk.result()
         articles = [a for f in ff for a in (f.result() or [])]

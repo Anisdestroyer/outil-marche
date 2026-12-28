@@ -6,3 +6,5 @@ resultats.json
 donnees/*
 !donnees/carnet.csv
 !donnees/probabilites.csv
+qa/
+.hallmark/
