@@ -23,3 +23,9 @@ date,question,h,seuil,p_habituel,p_appris
 2026-12-30,Hausse sur 1 an,252,,0.8101,0.8069
 2026-12-30,Chute de 10 % dans les 3 mois,63,0.1,0.1381,0.1778
 2026-12-30,Chute de 10 % dans l'année,252,0.1,0.3114,0.3274
+2026-12-31,Hausse sur 1 jour,1,,0.5365,0.5195
+2026-12-31,Hausse sur 1 mois,21,,0.6382,0.6309
+2026-12-31,Hausse sur 3 mois,63,,0.7003,0.6571
+2026-12-31,Hausse sur 1 an,252,,0.8102,0.8069
+2026-12-31,Chute de 10 % dans les 3 mois,63,0.1,0.1382,0.1886
+2026-12-31,Chute de 10 % dans l'année,252,0.1,0.3114,0.3371
